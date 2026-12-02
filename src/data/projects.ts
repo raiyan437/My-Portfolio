@@ -146,14 +146,12 @@ export const projects: Project[] = [
     caseStudy: {
       deliverable: "I tested whether case records, appointments, invoices, and documents stayed consistent across connected parts of the portal.",
     },
-    next: "qa-brains-java-playwright"
+    next: "mrmax"
   },
-  /* Temporarily hidden. Remove the comment markers to restore both projects.
   {
     slug: "mrmax",
     title: "MrMax",
-    group: "unlisted",
-    selectedWorkGroup: "product",
+    group: "product",
     tools: ["Web QA", "Cross-browser testing"],
     summary: "Cross-browser testing for an e-commerce platform and its checkout workflows.",
     cover: "images/work/mrmax.webp",
@@ -168,13 +166,12 @@ export const projects: Project[] = [
     caseStudy: {
       deliverable: "I tested browsing, filtering, cart updates, and checkout across desktop and mobile browsers.",
     },
-    next: "qa-brains-java-playwright"
+    next: "gcc-mealkun"
   },
   {
     slug: "gcc-mealkun",
     title: "GCC Mealkun",
-    group: "unlisted",
-    selectedWorkGroup: "product",
+    group: "product",
     tools: ["Mobile QA", "Compatibility testing"],
     summary: "Mobile quality assurance for a catering and meal management app.",
     cover: "images/work/gcc-mealkun.webp",
@@ -188,12 +185,9 @@ export const projects: Project[] = [
     caseStudy: {
       deliverable: "I ran mobile regression checks across navigation, ordering, payment flows, and changes in connectivity.",
     },
-    next: "bsec-ipo-system"
+    next: "qa-brains-java-playwright"
   }
-  */
 ];
-
-export const publicProjects = projects.filter(({ group }) => group !== "unlisted");
 
 const selectedWorkOrder = new Map([
   "mrmax",
@@ -208,6 +202,8 @@ export const orderedProjects = [...projects].sort((first, second) => {
   const secondPosition = selectedWorkOrder.get(second.slug) ?? selectedWorkOrder.size;
   return firstPosition - secondPosition;
 });
+
+export const publicProjects = orderedProjects.filter(({ group }) => group !== "unlisted");
 
 export const selectedProjects = orderedProjects
   .filter(({ group, selectedWorkGroup }) => group !== "unlisted" || selectedWorkGroup !== undefined);

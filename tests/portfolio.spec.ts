@@ -131,13 +131,14 @@ test("lists product projects in Selected Work and preserves the filter when retu
   await expect(work.getByRole("button", { name: "Product QA" })).toHaveAttribute("aria-pressed", "true");
   await expect(work.locator(".project-card:visible h3")).toHaveText(productProjects.map(({ title }) => title));
 
-  for (const { title, slug } of productProjects.slice(0, 2)) {
+  for (const [title, slug] of [["MrMax", "mrmax"], ["GCC Mealkun", "gcc-mealkun"]]) {
     const link = work.getByRole("link", { name: title, exact: true });
     await link.scrollIntoViewIfNeeded();
     await link.locator("img").evaluate((image: HTMLImageElement) => image.decode());
     await link.click();
     await expect(page.locator("main h1")).toHaveText(title);
     await expect(page).toHaveURL("/works/" + slug + "/?filter=product&from=selected-work");
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", new RegExp("/works/" + slug + "/$"));
     const back = page.getByRole("link", { name: "Back to projects" });
     await expect(back).toHaveAttribute("href", "/?filter=product#work");
     await back.click();
