@@ -1,5 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
+import { SITE_CONFIG } from "../src/config/site";
 import { orderedProjects, projects, selectedProjects } from "../src/data/projects";
 
 const unlistedRoutes = projects.filter(({ group }) => group === "unlisted").map(({ slug }) => "/works/" + slug + "/");
@@ -8,7 +9,7 @@ const productProjects = orderedProjects.filter(({ group, selectedWorkGroup }) =>
 );
 
 const routeHeadings: [string, string][] = [
-  ["/about/", "About me"],
+  ["/about/", "About Raiyan Uddin"],
   ["/skills/", "Technical expertise"],
   ["/experience/", "Experience"],
   ["/works/", "All work"],
@@ -32,8 +33,12 @@ test("serves existing routes and preserves noindex on unlisted projects", async 
     const response = await page.goto(route);
     expect(response?.status()).toBe(200);
     await expect(page.locator("main h1")).toContainText(heading);
+    const canonical = page.locator('link[rel="canonical"]');
     if (unlistedRoutes.includes(route)) {
       await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
+      await expect(canonical).toHaveCount(0);
+    } else {
+      await expect(canonical).toHaveAttribute("href", new URL(route, SITE_CONFIG.url).href);
     }
   }
 
@@ -43,6 +48,33 @@ test("serves existing routes and preserves noindex on unlisted projects", async 
   await expect(page.getByRole("link", { name: "Back to home", exact: true })).toHaveAttribute("href", "/");
   await expect(page.getByRole("link", { name: "Browse projects", exact: true })).toHaveAttribute("href", "/works/");
   expect(errors).toEqual([]);
+});
+
+test("identifies Raiyan Uddin and his professional profiles in search metadata", async ({ page }) => {
+  await page.goto("/");
+  await expect(page).toHaveTitle(/^Raiyan Uddin/);
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", SITE_CONFIG.url);
+  await expect(page.locator('link[rel="icon"]')).toHaveAttribute("href", "/" + SITE_CONFIG.favicon);
+  const structuredData = page.locator('script[type="application/ld+json"]');
+  const website = JSON.parse(await structuredData.textContent() ?? "");
+  expect(website).toMatchObject({
+    "@type": "WebSite",
+    name: SITE_CONFIG.name,
+    url: SITE_CONFIG.url,
+    publisher: {
+      "@type": "Person",
+      name: SITE_CONFIG.name,
+      sameAs: [SITE_CONFIG.socials.linkedin, SITE_CONFIG.socials.github],
+    },
+  });
+
+  await page.goto("/about/");
+  const profile = JSON.parse(await structuredData.textContent() ?? "");
+  expect(profile).toMatchObject({
+    "@type": "ProfilePage",
+    url: SITE_CONFIG.url + "about/",
+    mainEntity: website.publisher,
+  });
 });
 
 test("filters work and opens a case study", async ({ page }) => {

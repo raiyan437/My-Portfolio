@@ -1,18 +1,22 @@
 // src/config/site.ts
 
 const email = "raiyan.uddin.37.pro@gmail.com";
+const name = "Raiyan Uddin";
+const role = "Software Quality Assurance Engineer";
+const location = "Dhaka, Bangladesh";
 
 export const SITE_CONFIG = {
-  name: "Raiyan Uddin",
-  role: "Software Quality Assurance Engineer",
-  title: "Raiyan Uddin - Software QA Engineer",
-  description: "Portfolio of Raiyan Uddin, Software QA Engineer specializing in Test Automation, Playwright, Java, TypeScript, API & Performance Testing.",
-  url: "https://raiyan437.github.io/My-Portfolio/",
+  name,
+  role,
+  title: `${name} | Software QA & Test Automation`,
+  description: `${name} is a ${role} in ${location}. Explore his portfolio of Playwright automation, API testing, and software QA case studies.`,
+  url: "https://raiyan-uddin.netlify.app/",
   email,
   phone: "+88 018 61277634",
-  location: "Dhaka, Bangladesh",
+  location,
   ogImage: "assets/me4.jpg",
   logo: "assets/logo.png",
+  favicon: "assets/favicon.svg",
   heroPortrait: "images/hero-portrait.png",
   resume: "assets/SQA_Raiyan_Uddin_CV.pdf",
   socials: {

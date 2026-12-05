@@ -25,6 +25,14 @@ npm run build
 
 Playwright reuses an Astro server on port 4321 or starts one for the test run. The suite checks routes, project filters, keyboard navigation, portfolio documents, responsive layouts, reduced motion, contact behavior, and automated accessibility rules.
 
+## Search indexing
+
+The [Netlify homepage](https://raiyan-uddin.netlify.app/) is the preferred address for search and professional profiles. The GitHub Pages deployment points each public page to its Netlify equivalent with a canonical tag. Netlify publishes the [sitemap index](https://raiyan-uddin.netlify.app/sitemap-index.xml).
+
+After deployment, verify the Netlify URL prefix in Google Search Console, submit `sitemap-index.xml`, and use URL Inspection to request indexing for the homepage. [Google Search Console setup](https://developers.google.com/search/docs/monitor-debug/search-console-start)
+
+In Search Console’s Performance report, filter the query to exactly `Raiyan Uddin` and the page to the Netlify homepage. Track impressions, clicks, and average position over the last 28 days. [Search Console Performance report](https://support.google.com/webmasters/answer/17010961)
+
 ## Content and design
 
 - `src/data/projects.ts` drives the work galleries and case studies. The Projects page lists all entries. The homepage uses full-width project artwork with title buttons over each image in its scroll stack. The `cover` field supplies the artwork for galleries and case studies. The `coverAlt` field describes the image in the case study. Case studies with `group: "unlisted"` use `noindex` and are omitted from the sitemap. The `selectedWorkGroup` field supplies their category in the galleries and includes them in Selected Work.

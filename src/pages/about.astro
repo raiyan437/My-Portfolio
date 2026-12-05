@@ -3,10 +3,15 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import SectionHeading from "../components/SectionHeading.astro";
 import ProfileIntro from "../components/ProfileIntro.astro";
 import CareerSections from "../components/CareerSections.astro";
+import { SITE_CONFIG } from "../config/site";
 ---
-<BaseLayout title="About · Raiyan Uddin" description="About Raiyan Uddin, Software QA Engineer in Dhaka. Explore his professional experience and education.">
+<BaseLayout
+  title={`About ${SITE_CONFIG.name} | Software QA`}
+  description={`Meet ${SITE_CONFIG.name}, ${SITE_CONFIG.role} in ${SITE_CONFIG.location}, and explore his experience in manual testing and test automation.`}
+  profilePage
+>
   <section class="panel section subpage-section" aria-labelledby="about-title">
-    <SectionHeading id="about-title" title="About me" level="h1" />
+    <SectionHeading id="about-title" title={`About ${SITE_CONFIG.name}`} level="h1" />
     <ProfileIntro />
   </section>
 

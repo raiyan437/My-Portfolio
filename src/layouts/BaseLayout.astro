@@ -4,6 +4,7 @@ import manropeLatin from "@fontsource-variable/manrope/files/manrope-latin-wght-
 import "../styles/portfolio.css";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
+import ProfileStructuredData from "../components/ProfileStructuredData.astro";
 import { SITE_CONFIG } from "../config/site";
 import { getBaseUrl } from "../utils/base";
 
@@ -12,6 +13,7 @@ interface Props {
   description?: string;
   image?: string;
   home?: boolean;
+  profilePage?: boolean;
   noindex?: boolean;
   showInvitation?: boolean;
 }
@@ -21,14 +23,15 @@ const {
   description = SITE_CONFIG.description,
   image = SITE_CONFIG.ogImage,
   home = false,
+  profilePage = false,
   noindex = false,
   showInvitation = true,
 } = Astro.props;
 
 const base = getBaseUrl();
-const origin = Astro.site ?? new URL(SITE_CONFIG.url);
-const canonical = new URL(Astro.url.pathname, origin);
-const socialImage = new URL(base + image, origin);
+const canonical = new URL(Astro.url.pathname.slice(base.length), SITE_CONFIG.url);
+if (!noindex && !canonical.pathname.endsWith("/")) canonical.pathname += "/";
+const socialImage = new URL(image, SITE_CONFIG.url);
 ---
 <!doctype html>
 <html lang="en">
@@ -41,8 +44,8 @@ const socialImage = new URL(base + image, origin);
     <meta name="description" content={description} />
     <meta name="author" content={SITE_CONFIG.name} />
     {noindex ? <meta name="robots" content="noindex, follow" /> : <link rel="canonical" href={canonical} />}
-    <link rel="sitemap" href={base + "sitemap-index.xml"} />
-    <link rel="icon" type="image/png" href={base + SITE_CONFIG.logo} />
+    <link rel="icon" type="image/svg+xml" href={base + SITE_CONFIG.favicon} />
+    {!noindex && (home || profilePage) && <ProfileStructuredData home={home} canonical={canonical.href} />}
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={SITE_CONFIG.name} />
     <meta property="og:title" content={title} />

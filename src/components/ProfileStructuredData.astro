@@ -1,0 +1,40 @@
+---
+import { SITE_CONFIG } from "../config/site";
+import { experience } from "../data/profile";
+
+interface Props {
+  home: boolean;
+  canonical: string;
+}
+
+const { home, canonical } = Astro.props;
+const [currentExperience] = experience;
+const person = {
+  "@type": "Person",
+  "@id": SITE_CONFIG.url + "#person",
+  name: SITE_CONFIG.name,
+  url: SITE_CONFIG.url,
+  image: new URL(SITE_CONFIG.ogImage, SITE_CONFIG.url).href,
+  jobTitle: currentExperience.role,
+  worksFor: {
+    "@type": "Organization",
+    name: currentExperience.organization,
+    url: currentExperience.website,
+  },
+  sameAs: [SITE_CONFIG.socials.linkedin, SITE_CONFIG.socials.github],
+};
+
+const page = home ? {
+  "@type": "WebSite",
+  name: SITE_CONFIG.name,
+  url: canonical,
+  publisher: person,
+} : {
+  "@type": "ProfilePage",
+  url: canonical,
+  mainEntity: person,
+};
+
+const jsonLd = JSON.stringify({ "@context": "https://schema.org", ...page }).replace(/</g, "\\u003c");
+---
+<script is:inline type="application/ld+json" set:html={jsonLd}></script>
