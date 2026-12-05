@@ -1,21 +1,31 @@
+export const currentExperience = {
+  organization: "PEN Global",
+  role: "QA Analyst",
+  dates: "December 2026 – Present",
+  website: "https://www.penglobalbd.com/",
+  logo: "images/organizations/pen-global.webp",
+  scope: "I design and run manual tests, automate regression checks, and document defects.",
+};
+
 export const biography = {
-  introduction: "I’m a Software QA Engineer based in Dhaka, Bangladesh, focused on manual testing and automation.",
+  introduction: `I’m a ${currentExperience.role} at ${currentExperience.organization}, focused on manual testing and automation.`,
   interests: "I’m interested in how artificial intelligence and machine learning can support software testing, from test design to analysis and reporting.",
 };
 
 export const experience = [
+  currentExperience,
   {
     organization: "BJIT",
     role: "Software QA Engineer",
-    dates: "2025 – Present",
+    dates: "October 2025 – November 2026",
     website: "https://bjitgroup.com/",
     logo: "images/organizations/bjit.webp",
-    scope: "I run functional, regression, and integration tests and document reproducible defects in Jira.",
+    scope: "I ran functional, regression, and integration tests and documented reproducible defects in Jira.",
   },
   {
     organization: "Tappware Solutions Limited",
     role: "Jr. Software QA Engineer",
-    dates: "2023 – 2025",
+    dates: "October 2023 – September 2025",
     website: "https://tappware.com/",
     logo: "images/organizations/tappware.webp",
     scope: "I designed test scenarios, ran end-to-end web tests, and reported defects before release.",
@@ -23,9 +33,10 @@ export const experience = [
   {
     organization: "bKash",
     role: "Client Relationship Officer",
-    dates: "2022",
+    dates: "January 2022 – October 2022",
     website: "https://www.bkash.com/en",
     logo: "images/organizations/bkash.webp",
+    scope: "I handled client inquiries and helped resolve service issues.",
   },
 ];
 

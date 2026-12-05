@@ -1,6 +1,7 @@
 export const certificateTopics = {
   ai: "AI & automation",
   security: "Cybersecurity",
+  language: "Language",
   design: "Design",
   community: "Community",
   wellness: "Wellness",
@@ -71,6 +72,14 @@ export const certificates = [
     title: "Your Future in AI: The Job Landscape",
     category: "AI CAREERS & TRENDS",
     file: "Your Future in AI The Job Landscape"
+  },
+  {
+    title: "IELTS Academic",
+    issuer: "British Council",
+    category: "ENGLISH PROFICIENCY",
+    topic: "language",
+    year: "2023",
+    file: "IELTS Certificate"
   },
   {
     title: "Graphics Design",

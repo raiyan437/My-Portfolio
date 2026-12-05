@@ -1,6 +1,6 @@
 # Raiyan Uddin · QA Portfolio
 
-Astro 4 static portfolio for Raiyan Uddin, a Software Quality Assurance Engineer based in Dhaka, Bangladesh. The site includes a filterable project showcase, case studies, professional experience, technical expertise, education, certificates, a résumé, and contact links.
+Astro 4 static portfolio for Raiyan Uddin, a QA Analyst at PEN Global. The site includes a filterable project showcase, case studies, professional experience, technical expertise, education, certificates, a résumé, and contact links.
 
 ## Run locally
 
@@ -39,7 +39,7 @@ In Search Console’s Performance report, filter the query to exactly `Raiyan Ud
 - Gallery covers use a 16:10 canvas. Store a 2560 × 1600 WebP at the `cover` path and add 768 × 480 and 1280 × 800 variants with the `-768.webp` and `-1280.webp` suffixes.
 - The covers use public UI captures from [MrMax](https://mrmax.jp/), [dNothi](https://d.nothi.gov.bd/login), [QA Brains](https://practice.qabrains.com/ecommerce/login), and the [BSEC IPO portal](https://ipo.sec.gov.bd/login), plus a published screen from [Mealkun](https://mealkun.jp/features/). Workflow illustrations follow the case studies and, for Restful Booker, the [published API documentation](https://restful-booker.herokuapp.com/apidoc/).
 - `src/data/profile.ts` holds the biography, experience, education, and expertise.
-- Timeline preview logos use published artwork from [BJIT](https://bjitgroup.com/), [Tappware](https://tappware.com/), [bKash Limited’s app listing](https://play.google.com/store/apps/details?id=com.bKash.customerapp), the [BRAC University Media Center](https://www.bracu.ac.bd/media-center), [Chittagong College](https://ctgcollege.gov.bd/), and [Nasirabad Govt. High School](https://www.nghsctg.edu.bd/).
+- Timeline preview logos use published artwork from [PEN Global’s LinkedIn page](https://www.linkedin.com/company/penglobalbd/about/), [BJIT](https://bjitgroup.com/), [Tappware](https://tappware.com/), [bKash Limited’s app listing](https://play.google.com/store/apps/details?id=com.bKash.customerapp), the [BRAC University Media Center](https://www.bracu.ac.bd/media-center), [Chittagong College](https://ctgcollege.gov.bd/), and [Nasirabad Govt. High School](https://www.nghsctg.edu.bd/).
 - `src/data/certificates.ts` defines category filters and pairs certificate information with local WebP previews and the original PDFs.
 - `src/styles/portfolio.css` holds the editorial design system and CSS animations. `src/scripts/portfolio.ts` handles progressive enhancements, including scroll reveals through IntersectionObserver.
 - The hero serves responsive WebP versions of `public/images/hero-portrait.png`, with the original PNG as a fallback. On desktop, the color wipe starts from whichever edge the pointer enters and tracks movement along that axis. Touch-only devices show the portrait in color, and reduced-motion mode switches to an immediate full-color hover.

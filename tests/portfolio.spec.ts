@@ -482,10 +482,10 @@ test("uses the case-study entrance when the browser skips a native transition", 
 
 test("keeps the résumé and all certificate PDFs available", async ({ page, request, baseURL }) => {
   await page.goto("/");
-  const heroResume = await page.locator(".hero").getByRole("link", { name: "View résumé" }).getAttribute("href");
+  const heroResume = await page.locator(".hero").getByRole("link", { name: "View Résumé", exact: true }).getAttribute("href");
   expect(heroResume).toBeTruthy();
   await page.goto("/about/");
-  const resume = await page.getByRole("link", { name: "View résumé" }).getAttribute("href");
+  const resume = await page.getByRole("link", { name: "View Résumé", exact: true }).getAttribute("href");
   expect(resume).toBe(heroResume);
   expect((await request.head(new URL(resume!, baseURL).href)).status()).toBe(200);
 
@@ -496,11 +496,11 @@ test("keeps the résumé and all certificate PDFs available", async ({ page, req
   ]);
   const eager = page.locator('.certificate-card img[loading="eager"]');
   await expect(eager).toHaveCount(3);
-  await expect(page.locator('.certificate-card img[loading="lazy"]')).toHaveCount(11);
+  await expect(page.locator('.certificate-card img[loading="lazy"]')).toHaveCount(12);
   const certificateLinks = await page.locator(".certificate-card a").evaluateAll(
     (links) => links.map((link) => (link as HTMLAnchorElement).href),
   );
-  expect(certificateLinks).toHaveLength(14);
+  expect(certificateLinks).toHaveLength(15);
   for (const href of certificateLinks) {
     const response = await request.head(href);
     expect(response.status()).toBe(200);
@@ -540,8 +540,18 @@ test("filters certificates and previews them in the page by keyboard", async ({ 
   await expect(dialog).toBeHidden();
   await expect(preview).toBeFocused();
 
+  await controls.getByRole("button", { name: "Language", exact: true }).click();
+  await expect(cards.locator("h3")).toHaveText(["IELTS Academic"]);
+  await cards.getByRole("button", { name: "Preview IELTS Academic" }).click();
+  const ieltsDialog = page.getByRole("dialog", { name: "IELTS Academic" });
+  const ieltsImage = ieltsDialog.getByRole("img", { name: "IELTS Academic certificate" });
+  await expect(ieltsImage).toBeVisible();
+  await expect.poll(() => ieltsImage.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
+  await expect(ieltsDialog.getByRole("link", { name: "Open PDF" })).toHaveAttribute("href", new URL("/assets/Certificates/IELTS%20Certificate.pdf", page.url()).href);
+  await page.keyboard.press("Escape");
+
   await controls.getByRole("button", { name: "All", exact: true }).click();
-  await expect(cards).toHaveCount(14);
+  await expect(cards).toHaveCount(15);
 });
 
 test("mobile menu responds to the keyboard and scroll navigation", async ({ page }) => {
@@ -830,10 +840,17 @@ test("shows role scope wherever experience appears without project links", async
   for (const route of ["/#experience", "/about/", "/experience/"]) {
     await page.goto(route);
     const experience = page.locator(".experience-section");
+    const currentRole = experience.locator(".timeline li").first();
+    await expect(currentRole.getByRole("heading", { name: "PEN Global" })).toBeVisible();
+    await expect(currentRole).toContainText("QA Analyst");
+    await expect(currentRole.getByRole("link")).toHaveCount(1);
+    await expect(currentRole.locator(".timeline-detail")).toHaveText("I design and run manual tests, automate regression checks, and document defects.");
     const scopes = experience.locator(".timeline-detail");
-    await expect(scopes).toHaveCount(2);
-    await expect(scopes.first()).toContainText("regression");
-    await expect(scopes.last()).toContainText("end-to-end web tests");
+    await expect(scopes).toHaveCount(4);
+    await expect(scopes.nth(1)).toContainText("integration tests");
+    await expect(scopes.nth(2)).toContainText("end-to-end web tests");
+    const bkashRole = experience.locator(".timeline li").filter({ has: page.getByRole("heading", { name: "bKash", exact: true }) });
+    await expect(bkashRole.locator(".timeline-detail")).toHaveText("I handled client inquiries and helped resolve service issues.");
     await expect(experience.locator('a[href*="/works/"]')).toHaveCount(0);
   }
 });
@@ -843,7 +860,7 @@ test("shows pointer-following previews for experience and education", async ({ p
   await page.emulateMedia({ reducedMotion: "no-preference" });
   for (const route of ["/", "/about/"]) {
     await page.goto(route);
-    for (const [section, organization] of [["experience", "BJIT"], ["education", "BRAC University"]]) {
+    for (const [section, organization] of [["experience", "PEN Global"], ["education", "BRAC University"]]) {
       const row = page.locator("." + section + "-section .timeline li").first();
       const preview = row.locator(".timeline-preview");
       await row.scrollIntoViewIfNeeded();
@@ -908,7 +925,7 @@ test.describe("Touch layout", () => {
     await page.goto("/");
     const hero = page.locator(".hero");
     await expect(hero.getByRole("link", { name: "Explore my work" })).toBeInViewport({ ratio: 1 });
-    await expect(hero.getByRole("link", { name: "View résumé" })).toBeInViewport({ ratio: 1 });
+    await expect(hero.getByRole("link", { name: "View Résumé" })).toBeInViewport({ ratio: 1 });
     const introItems = hero.locator(".hero-role, .hero-description, .hero-actions > a");
     expect(await introItems.evaluateAll((items) => items.map((item) => getComputedStyle(item).animationName))).toEqual([
       "none", "none", "none", "none",
@@ -918,10 +935,16 @@ test.describe("Touch layout", () => {
   test("shows timeline roles and links directly on touch devices", async ({ page }) => {
     await page.goto("/about/");
     const experience = page.locator(".experience-section");
-    await expect(experience.locator(".timeline-dates")).toHaveText(["2025 – Present", "2023 – 2025", "2022"]);
+    await expect(experience.locator(".timeline-dates")).toHaveText([
+      "December 2026 – Present",
+      "October 2025 – November 2026",
+      "October 2023 – September 2025",
+      "January 2022 – October 2022",
+    ]);
     await expect(experience.locator("details")).toHaveCount(0);
     await expect(page.locator(".timeline-preview:visible")).toHaveCount(0);
     const websites = [
+      ["PEN Global", "https://www.penglobalbd.com/"],
       ["BJIT", "https://bjitgroup.com/"],
       ["Tappware Solutions Limited", "https://tappware.com/"],
       ["bKash", "https://www.bkash.com/en"],

@@ -1,8 +1,10 @@
 // src/config/site.ts
 
+import { currentExperience } from "../data/profile";
+
 const email = "raiyan.uddin.37.pro@gmail.com";
 const name = "Raiyan Uddin";
-const role = "Software Quality Assurance Engineer";
+const role = `${currentExperience.role} at ${currentExperience.organization}`;
 const location = "Dhaka, Bangladesh";
 
 export const SITE_CONFIG = {

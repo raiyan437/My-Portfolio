@@ -11,7 +11,7 @@ const groups = [
   { id: "more-certifications", title: "More certifications", entries: certificates.filter(({ featured }) => !featured), loading: "lazy" },
 ] as const;
 ---
-<BaseLayout title="Certifications · Raiyan Uddin" description="Certificates in artificial intelligence, information security, design, and community work.">
+<BaseLayout title="Certifications · Raiyan Uddin" description="Certificates in artificial intelligence, information security, English proficiency, design, and community work.">
   <section class="panel section subpage-section" aria-labelledby="certificate-title" data-certificates>
     <SectionHeading id="certificate-title" title="Certifications" backdrop="Learning" level="h1" centered />
     <GalleryBar labels={certificateTopics} noun="certificate" count={certificates.length} class="certificate-filters" />
